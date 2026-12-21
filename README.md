@@ -1,4 +1,6 @@
-# Recoverability and partial identification of lactate
+# thesis_replication
+
+## Recoverability and partial identification of lactate
 
 This replication package includes a fully synthetic CSV. It contains no original patient rows, real covariates, fitted clinical parameters, identifiers, or clinical model objects. Use a fresh R process from the extracted repository root. R 4.3.2 was used for testing.
 
