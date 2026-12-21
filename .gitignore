@@ -1,0 +1,15 @@
+*
+!/.gitignore
+!/README.md
+!/check.R
+!/run_all.R
+!/run_private.R
+!/stress.R
+!/R/
+!/R/*.R
+!/data/
+!/data/synthetic.csv
+!/expected/
+!/expected/check.csv
+!/expected/truth.csv
+!/expected/stress.csv

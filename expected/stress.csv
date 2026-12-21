@@ -1,0 +1,4 @@
+"scenario","draws","fit_or_level_failure","all_feasible","any_single_class","median_incompatible"
+"balanced",100,0,100,0,0
+"direct_shift",100,0,0,63,460
+"sparse",100,16,27,56,1
