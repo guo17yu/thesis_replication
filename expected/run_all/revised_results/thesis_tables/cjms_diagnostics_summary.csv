@@ -1,0 +1,2 @@
+"g_n","q_n","g_converged","q_converged","coarse_cells","fine_cells","coarse_incompatible","fine_incompatible","incompatible_percent","q_above","q_below","max_gap"
+3476,477,TRUE,TRUE,100,200,0,0,0,0,0,0

@@ -36,7 +36,7 @@ age_table <- do.call(rbind,lapply(levels(d$report_age_group),function(g) {
     observed_contribution=A,group_weight=n/report_N,
     lower=A+CFG$a*p,upper=A+CFG$b*p,width=(CFG$b-CFG$a)*p)
 }))
-print(age_table); report_write(age_table,"age_bounds_precise.csv")
+print(age_table); report_write(endpoint_ci(age_table,d,TRUE),"age_bounds_precise.csv")
 weighted <- data.frame(lower=sum(age_table$group_weight*age_table$lower),
   upper=sum(age_table$group_weight*age_table$upper))
 stopifnot(sum(age_table$n)==report_N,
@@ -44,7 +44,7 @@ stopifnot(sum(age_table$n)==report_N,
 report_write(weighted,"age_weighted_check.csv")
 
 # Preserve full precision in the bounds table and retain NA for infeasible method four.
-report_write(bounds_results,"bounds_comparison.csv")
+report_write(endpoint_ci(bounds_results,d),"bounds_comparison.csv")
 
 # Use the saved CJMS fit for sample sizes, coefficients and feasibility rather than earlier exploratory regressions.
 model_path <- file.path(CFG$output_dir,"cjms_models.rds")

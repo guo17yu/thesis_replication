@@ -13,3 +13,5 @@
 !/expected/check.csv
 !/expected/truth.csv
 !/expected/stress.csv
+!/expected/run_all/
+!/expected/run_all/**

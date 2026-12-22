@@ -32,3 +32,21 @@ stress.R uses the same fixed synthetic covariates and 100 paired new draws (seed
 For authorized local use, set THESIS_CSV to the path of a preprocessed clinical CSV with the same nine columns and coding as data/synthetic.csv. Then run Rscript --vanilla run_private.R in a separate private copy. Raw data conversion and local diagnostic text coding are excluded. This entry point runs the clinical and semi-synthetic analyses and compares them with the synthetic control. The reduced q regression is a post hoc diagnostic.
 
 Do not publish clinical inputs, private_results/, logs, saved model objects or semi-synthetic records. The public workflow reproduces the synthetic experiment only.
+
+## Guide to the reference results
+
+`run_all.R` writes to `results/` and checks the published synthetic run under [expected/run_all](expected/run_all). It never refreshes the reference by copying a new run over it. The original run supplies the tables and figures. The two thesis tables also include newly calculated endpoint intervals from the same synthetic records.
+
+| Analysis | Outputs under expected/run_all |
+| --- | --- |
+| Cohort, variables and DDIM missingness | [ddim_queries](expected/run_all/ddim_queries): cohort_counts, variable_summary, mod0, mod1 and reverse |
+| DDIM conditional mean and exceedance | [Profile estimates](expected/run_all/ddim_queries/q1_q2_profile_estimates.csv), HC0 and log-mean fits, logistic coefficients, diagnostics and apparent calibration |
+| Age and DDIM testing | [Age predictions](expected/run_all/ddim_queries/standardized_age.csv) and two age plots |
+| Standardized outcome contrast | [Risk difference](expected/run_all/revised_results/standardized_risk_contrast.csv) and all 1,000 bootstrap draws in outcome_bootstrap.csv |
+| LAC missingness and bounds | [Method comparison](expected/run_all/revised_results/thesis_tables/bounds_comparison.csv), pattern counts, conditional predictions and CJMS profile diagnostics on both grids |
+| Age-specific LAC means | [Subgroup bounds](expected/run_all/revised_results/thesis_tables/age_bounds_precise.csv) and the weighted endpoint check |
+| Sensitivity to self-masking | [gamma_results](expected/run_all/gamma_results): Gamma and empirical curves, scenarios, fitted model, numerical and tail diagnostics, PIT and comparison plots |
+
+For direct, regression, standard and restricted JMS estimates, the two pairs of CI columns give separate pointwise 95% Wald intervals for the lower and upper endpoints under independent sampling and fixed limits. These do not give joint coverage or a CI for the partially identified mean. The age table uses within-group observations. CJMS is a feasibility experiment. Its CI fields remain NA even for a feasible grid because the sample-mean calculation does not account for fitting the auxiliary models and solving the constrained optimization.
+
+The check compares 39 CSV files in row order with tolerance 1e-6 times the larger of 1 and the absolute reference value. It checks that six PNGs, two PDFs and three text reports exist and are nonempty. Rendering and session details can vary. Saved R model objects and the automatic Rplots.pdf remain local. The separate check.R, stress.R and generator summaries remain in expected/ at the top level.

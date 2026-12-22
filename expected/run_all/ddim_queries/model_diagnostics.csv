@@ -1,0 +1,2 @@
+"N","threshold","exceeded","empirical_exceedance","q1_r_squared","q1_negative_fitted_count","q1_min_fitted","q1_max_cooks_distance","q1_log_converged","q1_log_min_fitted","q1_log_max_fitted","q2_converged","q2_design_rank","q2_parameter_count","q2_min_fitted","q2_max_fitted","q2_max_abs_coefficient","q2_apparent_brier"
+2018,0.5,1183,0.586223984142716,0.149962896552791,0,0.0738604685097614,0.0755440203171317,TRUE,0.299652369514147,2.19439727293012,TRUE,13,13,0.171066363934072,0.940210325024708,2.28926782516432,0.21933661709782
