@@ -50,3 +50,18 @@ Do not publish clinical inputs, private_results/, logs, saved model objects or s
 For direct, regression, standard and restricted JMS estimates, the two pairs of CI columns give separate pointwise 95% Wald intervals for the lower and upper endpoints under independent sampling and fixed limits. These do not give joint coverage or a CI for the partially identified mean. The age table uses within-group observations. CJMS is a feasibility experiment. Its CI fields remain NA even for a feasible grid because the sample-mean calculation does not account for fitting the auxiliary models and solving the constrained optimization.
 
 The check compares 39 CSV files in row order with tolerance 1e-6 times the larger of 1 and the absolute reference value. It checks that six PNGs, two PDFs and three text reports exist and are nonempty. Rendering and session details can vary. Saved R model objects and the automatic Rplots.pdf remain local. The separate check.R, stress.R and generator summaries remain in expected/ at the top level.
+
+## Figure exports
+
+The private workflow writes the five PNGs used by the thesis to `private_results/figures/` with the relative paths below. The public workflow writes synthetic illustrations to `results/figures/`. Only the private workflow can reproduce the clinical and semi-synthetic results.
+
+| Relative path | Content | Script |
+| --- | --- | --- |
+| `age_fitted_prob.png` | Fitted D-dimer missingness probabilities | R/age.R |
+| `age_stan_prob.png` | Standardized probabilities, pointwise 95% intervals and observed ages | R/age.R |
+| `q2_apparent_calibration.png` | Ten groups of predicted exceedance probabilities | R/ddim.R |
+| `TUM-THESIS/sensitivity_ana.png` | Two sensitivity curves, copied from gamma_model_comparison.png | R/Cell16_gamma_sensitivity.R |
+| `TUM-THESIS/simulation_bounds.png` | Semi-synthetic CJMS using clinical covariates, private only | R/Cell18_conditional_JMS_semisimulation.R |
+| `simulation_bounds_synthetic.png` | Additional fully synthetic CJMS illustration, public only | R/figures.R |
+
+The age curve uses a 120-point display grid. The annual CSV retains the original integer-age grid. See the [fully synthetic plot](expected/simulation_bounds_synthetic.png) for the public experiment. Its dashed line uses the generating mean from expected/truth.csv. Keep it separate from the semi-synthetic figure.

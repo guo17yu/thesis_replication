@@ -15,3 +15,4 @@
 !/expected/stress.csv
 !/expected/run_all/
 !/expected/run_all/**
+!/expected/simulation_bounds_synthetic.png

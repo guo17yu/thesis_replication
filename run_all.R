@@ -20,6 +20,9 @@ run_file("Cells_13_15_missing_group_bounds.R")
 run_file("bounds_ci.R")
 run_file("Cell17_bounds_results_tables.R")
 run_file("Cell16_gamma_sensitivity.R")
+run_file("figures.R")
+export_figures(private=FALSE)
+plot_synthetic_bounds()
 setwd(root)
 
 # Cross-check both grid sizes with the independent CSV entry point.
